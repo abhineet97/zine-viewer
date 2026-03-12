@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zine Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="upload-screen">
+    <h1>Zine Viewer</h1>
+    <p class="subtitle">Upload exactly 8 images to create your zine</p>
+
+    <div id="drop-zone">
+      <span class="drop-icon">📄</span>
+      <span>Drop images here or click to browse</span>
+      <input type="file" id="file-input" accept="image/*" multiple hidden>
+    </div>
+
+    <div id="thumb-grid"></div>
+
+    <div id="upload-footer">
+      <span id="counter">0 / 8 images</span>
+      <button id="view-btn" disabled>View Zine</button>
+    </div>
+  </div>
+
+  <div id="viewer-screen" class="hidden">
+    <canvas id="book-canvas"></canvas>
+    <div id="controls">
+      <button id="prev-btn">← Prev</button>
+      <span id="page-indicator"></span>
+      <button id="next-btn">Next →</button>
+    </div>
+    <button id="back-btn">✕ Back</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
